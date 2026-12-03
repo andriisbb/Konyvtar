@@ -1,0 +1,7 @@
+KNY-101;A Gyűrűk Ura;J.R.R. Tolkien;Fantasy;1178;45
+KNY-102;Alapítvány;Isaac Asimov;Sci-Fi;255;32
+KNY-103;Egri csillagok;Gárdonyi Géza;Történelmi;584;68
+KNY-104;Dűne;Frank Herbert;Sci-Fi;688;41
+KNY-105;A kis herceg;Antoine de Saint-Exupéry;Meseregény;96;85
+KNY-106;Vaják - Az utolsó kívánság;Andrzej Sapkowski;Fantasy;320;52
+KNY-107;2001: Űrodüsszeia;Arthur C. Clarke;Sci-Fi;296;19
