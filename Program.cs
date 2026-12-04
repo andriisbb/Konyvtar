@@ -23,6 +23,7 @@ else
 {
     Console.WriteLine("A 'konyvek.txt' fájl nem található");
 }
+//LinQ műveletek
 Console.WriteLine("\nKönyvtári statisztikák");
 
 int ossz = konyvek.Sum(x => x.KolcsonzesekSzama);
@@ -43,4 +44,28 @@ Console.WriteLine($"Sci-Fi könyvek száma: {db} db");
 bool van = konyvek.Any(x => x.Oldalszam > 1000);
 Console.WriteLine($"Van 1000 oldalnál hosszabb könyv? {(van ? "Igen" : "Nem")}");
 
+//C Interaktív
 Console.WriteLine("\nOlvasási idő kalkulátor");
+
+Console.Write("Add meg a keresett műfajt (pl. Sci-Fi, Fantasy, Történelmi): ");
+string keresett = Console.ReadLine();
+
+Console.Write("Hány oldalt olvasol el egy óra alatt? ");
+if (int.TryParse(Console.ReadLine(), out int oldalora) && oldalora>0)
+{
+    bool talalat = false;
+    foreach(Konyv k in konyvek)
+    {
+        if (k.MufajEgyezik(keresett))
+        {
+            talalat = true;
+            Console.WriteLine($"- {k.Szerzo}: {k.Cim} ({k.Oldalszam} oldal) -> Becsült idő: {k.BecsultOlvasasiIdoPercben(oldalora)} perc");
+        }
+    }
+    if (!talalat)
+    {
+        Console.WriteLine("Nincs ilyen műfajú könyv");
+    }
+}
+
+//D, szűrés, kiírás
