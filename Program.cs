@@ -4,9 +4,19 @@ List<Konyv> konyvek = new List<Konyv>();
 
 if (File.Exists("konyvek.txt"))
 {
-    foreach(string sor in File.ReadAllLines("konyvek.txt"))
+    Console.WriteLine("Könyvtári kínálat");
+    foreach (string sor in File.ReadAllLines("konyvek.txt"))
     {
-        konyvek.Add(new Konyv(sor));
+        if (string.IsNullOrWhiteSpace(sor))
+        {
+            continue;
+        }
+        else
+        {
+            Konyv aktkonyv = new Konyv(sor);
+            konyvek.Add(aktkonyv);
+            Console.WriteLine(aktkonyv);
+        }
     }
 }
 else
